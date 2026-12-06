@@ -11,11 +11,8 @@
 :root {
   color-scheme: dark;
   --bg: #101419;
-  --panel: #171d23;
-  --line: #303943;
   --text: #e8edf2;
   --muted: #aab4bf;
-  --blue: #548cf5;
   --green: #25c58a;
 }
 
@@ -92,7 +89,6 @@ body {
   padding: 8px 10px;
   font-size: 11px;
   margin-bottom: 14px;
-  letter-spacing: .15px;
 }
 
 .field {
@@ -111,18 +107,13 @@ body {
   color: #e4e9ee;
 }
 
-.success {
-  display: inline-block;
-  background: #123d32;
-  color: #50d7a5;
-  padding: 1px 7px;
-  border-radius: 3px;
-  font-size: 11px;
-}
-
 a {
   color: #5c95ff;
   text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
 }
 
 .copy {
@@ -153,6 +144,35 @@ a {
   color: #fff;
 }
 
+/* PROCESSING STATUS */
+
+.processing-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #f0bd55;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.processing-spinner {
+  width: 17px;
+  height: 17px;
+  border: 2px solid #594a2c;
+  border-top-color: #f5bd4e;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* SPONSORED BANNER */
+
 .sponsor-label {
   font-size: 11px;
   color: #c5cbd1;
@@ -170,7 +190,12 @@ a {
   text-align: center;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(110deg,#37231f,#79502f,#2b2528);
+  background: linear-gradient(
+    110deg,
+    #37231f,
+    #79502f,
+    #2b2528
+  );
   color: #ffe08b;
   font-weight: 800;
   font-size: 22px;
@@ -195,8 +220,9 @@ a {
   color: #eee;
   background: #0008;
   padding: 2px 4px;
-  letter-spacing: .4px;
 }
+
+/* TRANSACTION DETAILS */
 
 .rowline {
   display: grid;
@@ -230,6 +256,29 @@ a {
   font-weight: 600;
   color: #edf2f7;
 }
+
+/* EXPLORER LINK */
+
+.explorer-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: linear-gradient(90deg,#174a55,#246e78);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 7px;
+}
+
+.explorer-link:hover {
+  background: #287e88;
+  text-decoration: none;
+}
+
+/* FOOTER */
 
 .foot {
   background: #050607;
@@ -310,149 +359,307 @@ a {
 <div class="wrap">
 
 <header class="top">
+
   <div class="brand">
     <span class="coin">₮</span>
     Tether Explorer
   </div>
+
   <div class="menu" aria-label="Menu">☰</div>
+
 </header>
 
 <main class="content">
 
-<div class="section-title">Transaction Info</div>
+<div class="section-title">
+  Transaction Info
+</div>
 
 <div class="notice">
-  DEMO TRANSACTION · NOT AN ON-CHAIN VERIFIED RECORD
+  DEMONSTRATION TRANSACTION · BLOCKCHAIN STATUS NOT VERIFIED
 </div>
 
+<!-- TRANSACTION HASH -->
+
 <div class="field">
-  <div class="label">Transaction Reference</div>
+
+  <div class="label">
+    Transaction Hash (TXID)
+  </div>
+
   <div class="value">
-    Local demonstration reference — no blockchain transaction hash supplied
-  </div>
-</div>
 
-<div class="field">
-  <div class="label">Receipt Status</div>
-  <div class="value">
-    <span class="success">Demo · Not verified</span>
-  </div>
-</div>
+    <span id="txid">0xe3d8141d2409ccf59bfaaf7afd67390be7a27a6d9f41f5282f1e964fc30e5077</span>
 
-<div class="field">
-  <div class="label">Chain</div>
-  <div class="value">ETH (Ethereum)</div>
-</div>
+    <button class="copy" data-copy="txid" aria-label="Copy transaction hash">
 
-<div class="field">
-  <div class="label">Included in Block</div>
-  <div class="value">Not verified</div>
-</div>
-
-<div class="field">
-  <div class="label">Time</div>
-  <div class="value">
-    Demonstration view — no on-chain timestamp
-  </div>
-</div>
-
-<div class="sponsor-label">Sponsored</div>
-
-<div class="ad" id="ad">
-  <div>
-    WELCOME
-    <small>ADVERTISEMENT PREVIEW</small>
-  </div>
-</div>
-
-<div class="rowline">
-  <div class="key">From</div>
-  <div class="val">
-    <span>USDT token contract</span><br>
-
-    <span id="from">0xdac17f958d2ee523a2206206994597c13d831ec7</span>
-
-    <button class="copy" data-copy="from" aria-label="Copy sender address">
       <svg viewBox="0 0 24 24">
         <rect x="8" y="8" width="12" height="12" rx="2"/>
         <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
       </svg>
+
       Copy
+
     </button>
+
   </div>
+
+  <a
+    href="https://etherscan.io/tx/0xe3d8141d2409ccf59bfaaf7afd67390be7a27a6d9f41f5282f1e964fc30e5077"
+    target="_blank"
+    rel="noopener noreferrer">
+
+    View on Etherscan ↗
+
+  </a>
+
 </div>
 
+<!-- STATUS -->
+
+<div class="field">
+
+  <div class="label">
+    Transaction Status
+  </div>
+
+  <div class="processing-status">
+
+    <span class="processing-spinner"></span>
+
+    Processing — Demo / Unverified
+
+  </div>
+
+</div>
+
+<div class="field">
+
+  <div class="label">
+    Receipt Status
+  </div>
+
+  <div class="value">
+    Not independently verified
+  </div>
+
+</div>
+
+<div class="field">
+
+  <div class="label">
+    Chain
+  </div>
+
+  <div class="value">
+    ETH (Ethereum)
+  </div>
+
+</div>
+
+<div class="field">
+
+  <div class="label">
+    Included in Block
+  </div>
+
+  <div class="value">
+    Not verified
+  </div>
+
+</div>
+
+<div class="field">
+
+  <div class="label">
+    Time
+  </div>
+
+  <div class="value">
+    No verified on-chain timestamp supplied
+  </div>
+
+</div>
+
+<!-- ADVERTISEMENT -->
+
+<div class="sponsor-label">
+  Sponsored
+</div>
+
+<div class="ad" id="ad">
+
+  <div>
+    WELCOME
+    <small>ADVERTISEMENT PREVIEW</small>
+  </div>
+
+</div>
+
+<!-- SENDER ADDRESS -->
+
 <div class="rowline">
-  <div class="key">To</div>
+
+  <div class="key">
+    From
+  </div>
+
+  <div class="val">
+
+    <span>USDT token contract</span>
+    <br>
+
+    <span id="from">0xdac17f958d2ee523a2206206994597c13d831ec7</span>
+
+    <button class="copy" data-copy="from" aria-label="Copy sender address">
+
+      <svg viewBox="0 0 24 24">
+        <rect x="8" y="8" width="12" height="12" rx="2"/>
+        <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+      </svg>
+
+      Copy
+
+    </button>
+
+  </div>
+
+</div>
+
+<!-- RECEIVER ADDRESS -->
+
+<div class="rowline">
+
+  <div class="key">
+    To
+  </div>
+
   <div class="val">
 
     <span id="to">0x80977C960b2E7F656acCA155D9d0bA445B87919b</span>
 
     <button class="copy" data-copy="to" aria-label="Copy receiver address">
+
       <svg viewBox="0 0 24 24">
         <rect x="8" y="8" width="12" height="12" rx="2"/>
         <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
       </svg>
+
       Copy
+
     </button>
 
   </div>
+
 </div>
+
+<!-- TOKEN INFORMATION -->
 
 <div class="rowline" style="margin-top:14px">
-  <div class="key">Token Txns</div>
+
+  <div class="key">
+    Token Txns
+  </div>
+
   <div class="val">
-    Transfer preview<br>
+
+    Transfer preview
+    <br>
+
     <span style="color:#9eabb7">From:</span>
-    USDT token contract<br>
+    USDT token contract
+
+    <br>
+
     <span style="color:#9eabb7">To:</span>
     Receiver address above
+
   </div>
+
 </div>
 
 <div class="tokenline">
+
   <span>Amount</span>
-  <span class="amount">500,000.00 USDT</span>
+
+  <span class="amount">
+    500,000.00 USDT
+  </span>
+
 </div>
 
 <div class="tokenline">
+
   <span>Estimated value</span>
-  <span class="amount">$500,000.00</span>
+
+  <span class="amount">
+    $500,000.00
+  </span>
+
 </div>
 
 <div class="tokenline">
+
   <span>Confirmations</span>
-  <span>Not available — demo only</span>
+
+  <span>
+    Not verified
+  </span>
+
+</div>
+
+<!-- TRANSACTION VERIFICATION -->
+
+<div class="field" style="margin-top:20px">
+
+  <a
+    class="explorer-link"
+    href="https://etherscan.io/tx/0xe3d8141d2409ccf59bfaaf7afd67390be7a27a6d9f41f5282f1e964fc30e5077"
+    target="_blank"
+    rel="noopener noreferrer">
+
+    View Transaction Details ↗
+
+  </a>
+
 </div>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer class="foot">
 
-  <div class="footlogo">TOKENVIEW</div>
+  <div class="footlogo">
+    TOKENVIEW
+  </div>
 
   <div class="social">
+
     <span>f</span>
     <span>𝕏</span>
     <span>▶</span>
     <span>M</span>
     <span>◎</span>
+
   </div>
 
   <small>
-    Demonstration interface only. This page does not submit,
-    verify, or broadcast blockchain transactions.
+    Demonstration interface only. Transaction details and
+    amounts are not independently verified by this page.
   </small>
 
 </footer>
 
 </div>
 
-<div class="toast" id="toast">Copied</div>
+<div class="toast" id="toast">
+  Copied
+</div>
 
 <script>
 
-// COPY ADDRESS FUNCTION
+// COPY FUNCTION
 
 document.querySelectorAll('[data-copy]').forEach(btn => {
 
@@ -465,18 +672,24 @@ document.querySelectorAll('[data-copy]').forEach(btn => {
     try {
 
       await navigator.clipboard.writeText(value);
-      showToast('Copied');
+
+      showToast('Copied successfully');
 
     } catch(e) {
 
       const t = document.createElement('textarea');
+
       t.value = value;
+
       document.body.appendChild(t);
+
       t.select();
+
       document.execCommand('copy');
+
       t.remove();
 
-      showToast('Copied');
+      showToast('Copied successfully');
 
     }
 
@@ -491,12 +704,15 @@ function showToast(message) {
   const el = document.getElementById('toast');
 
   el.textContent = message;
+
   el.classList.add('show');
 
   clearTimeout(window.toastTimer);
 
   window.toastTimer = setTimeout(() => {
+
     el.classList.remove('show');
+
   }, 1400);
 
 }
@@ -504,10 +720,15 @@ function showToast(message) {
 // ROTATING ADVERTISEMENTS
 
 const ads = [
+
   ['WELCOME', 'ADVERTISEMENT PREVIEW'],
+
   ['DISCOVER MORE', 'SPONSORED PREVIEW'],
+
   ['EXPLORE CRYPTO', 'ADVERTISEMENT PREVIEW'],
+
   ['SPECIAL OFFER', 'SPONSORED PREVIEW']
+
 ];
 
 let adIndex = 0;
@@ -517,6 +738,7 @@ setInterval(() => {
   adIndex = (adIndex + 1) % ads.length;
 
   document.getElementById('ad').innerHTML =
+
     '<div>' +
     ads[adIndex][0] +
     '<small>' +
